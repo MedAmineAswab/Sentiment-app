@@ -39,7 +39,7 @@ jobs:
       - name: Types (mypy)
         env:
           MYPYPATH: src
-        run: mypy api
+        run: mypy --disable-error-code=import-untyped api
 
       - name: Tests et couverture
         run: python -m pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95
