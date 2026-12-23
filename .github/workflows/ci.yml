@@ -43,3 +43,10 @@ jobs:
 
       - name: Tests et couverture
         run: python -m pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95
+        
+      - name: Demarrage reel de l'API et de la page
+        run: |
+          uvicorn api.main:app --port 8000 &
+          streamlit run ui/app.py --server.headless true --server.port 8501 &
+          curl --fail --retry 20 --retry-delay 2 --retry-connrefused http://localhost:8000/health
+          curl --fail --retry 20 --retry-delay 2 --retry-connrefused http://localhost:8501/_stcore/health
