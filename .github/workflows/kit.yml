@@ -1,0 +1,28 @@
+name: Appliquer le kit TP6
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python tp6-packaging/appliquer_tp6.py . --simulation
+      - run: python tp6-packaging/appliquer_tp6.py .
+      - name: Mettre la CI modifiée de côté
+        run: cp -r .github/workflows /tmp/ci && git checkout -- .github
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-modifiee
+          path: /tmp/ci
+      - name: Enregistrer
+        run: |
+          rm -rf tp6-packaging/appliquer_tp6.py tp6-packaging/sentiment_app tp6-packaging/tests
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "TP6 : kit appliqué"
+          git push
