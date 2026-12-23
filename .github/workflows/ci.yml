@@ -34,7 +34,7 @@ jobs:
 
       # 3. Qualité et tests
       - name: Style (ruff)
-        run: ruff check .
+        run: ruff check --select E4,E7,E9,F .
 
       - name: Types (mypy)
         run: mypy api
