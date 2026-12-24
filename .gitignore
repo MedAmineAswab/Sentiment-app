@@ -13,9 +13,8 @@ build/
 models/*
 !models/.gitkeep
 !models/metrics.json
-data/*
-!data/.gitkeep
-!data/sample_reviews.csv
+data/prepared/
+data/demo_reviews.csv
 mlruns/
 mlflow.db
 

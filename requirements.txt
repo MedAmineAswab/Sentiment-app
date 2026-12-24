@@ -18,3 +18,5 @@ mypy==2.5.0
 pytest-cov==7.1.0
 hypothesis==6.177.3
 build==1.2.2.post1
+pathspec==0.12.1
+SQLAlchemy==2.0.36
