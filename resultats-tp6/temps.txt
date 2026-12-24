@@ -1,5 +1,0 @@
-v1 a froid : 28905 ms
-v1 apres code : 28811 ms
-v2 a froid : 25662 ms
-v2 apres code : 862 ms
-v2 apres requirements : 24854 ms
