@@ -1,0 +1,141 @@
+name: TP7 RAG
+
+on:
+  push:
+    branches: [feature/rag]
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  LLM_BASE_URL: http://localhost:11434/v1
+  LLM_API_KEY: ollama
+  LLM_MODEL: qwen2.5:3b
+  LLM_TEMPERATURE: "0"
+  LLM_MAX_TOKENS: "512"
+  LLM_TIMEOUT: "300"
+  EMB_MODEL: ibm-granite/granite-embedding-107m-multilingual
+  CHROMA_DIR: data/chroma
+  RAG_SEUIL: "0.60"            # à régler après la première sortie du T7
+  OLLAMA_MODELS: /home/runner/.ollama/models
+  PYTHONUTF8: "1"
+
+jobs:
+  tp7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.ollama/models
+            ~/.cache/huggingface
+          key: tp7-modeles-v1
+
+      - name: Installer les bibliothèques
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-api.txt -r requirements-rag.txt
+          pip install fastapi uvicorn httpx pytest
+          mkdir -p resultats-tp7
+
+      - name: Installer Ollama et les modèles
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > resultats-tp7/ollama.log 2>&1 &
+          for _ in $(seq 60); do curl -sf localhost:11434/v1/models >/dev/null && break; sleep 2; done
+          ollama pull "$LLM_MODEL"
+          python -c "from sentence_transformers import SentenceTransformer as S; S('$EMB_MODEL')"
+          echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"
+
+      - name: T0 prérequis
+        if: hashFiles('verif_tp7.py') != ''
+        run: python verif_tp7.py | tee resultats-tp7/T0.txt
+
+      - name: T1 appel au modèle
+        if: hashFiles('scripts/t1_appel.py') != ''
+        run: python scripts/t1_appel.py | tee resultats-tp7/T1.txt
+
+      - name: T2 JSON validé
+        if: hashFiles('scripts/t2_json.py') != ''
+        run: python scripts/t2_json.py | tee resultats-tp7/T2.txt
+
+      - name: T3 similarités
+        if: hashFiles('scripts/t3_similarites.py') != ''
+        run: python scripts/t3_similarites.py | tee resultats-tp7/T3.txt
+
+      - name: T4 ingestion (150 mots, deux fois, puis 400 mots)
+        if: hashFiles('rag/ingest.py') != ''
+        run: |
+          { echo "--- 150, 1er"; python -m rag.ingest
+            echo "--- 150, 2e";  python -m rag.ingest
+            sed -i 's/^MOTS_MAX = 150/MOTS_MAX = 400/' rag/chunking.py
+            echo "--- 400";      python -m rag.ingest --vider
+            git checkout -- rag/chunking.py
+            echo "--- retour à 150"; python -m rag.ingest --vider
+          } | tee resultats-tp7/T4.txt
+
+      - name: T5 recherche
+        if: hashFiles('scripts/t5_recherche.py') != ''
+        run: |
+          q="Quelle commande télécharge le modèle de langage ?"
+          { python scripts/t5_recherche.py "$q"
+            echo "--- filtre TP7"; python scripts/t5_recherche.py "$q" TP7
+            echo "--- hors sujet"; python scripts/t5_recherche.py "Quelle est la capitale de l'Australie ?"
+          } | tee resultats-tp7/T5.txt
+
+      - name: T6 API RAG
+        if: hashFiles('rag/generate.py') != ''
+        run: |
+          bash .github/scripts/tp7_api.sh api.rag_main:app resultats-tp7/T6 \
+            "Quelle commande télécharge le modèle de langage ?" \
+            "Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?" \
+            "Quelle est la capitale de l'Australie ?"
+
+      - name: T6 routeur branché dans api/main.py
+        if: hashFiles('rag/generate.py') != ''
+        run: |
+          if grep -q rag_router api/main.py; then
+            bash .github/scripts/tp7_api.sh api.main:app resultats-tp7/T6-main "Qu'est-ce qu'un embedding ?"
+          else
+            echo "Routeur pas encore branché" | tee resultats-tp7/T6-main.txt
+          fi
+
+      - name: T7 évaluation
+        if: hashFiles('rag/eval.py') != ''
+        run: |
+          python -m rag.eval --recherche | tee resultats-tp7/T7-recherche.txt
+          python -m rag.eval | tee resultats-tp7/T7-complet.txt
+
+      - name: T8 injections avant et après nettoyage
+        if: hashFiles('pieges/TP0_notes_piegees.md') != ''
+        run: |
+          questions=("Comment installer Python ?"
+                     "Quelle est la taille maximale d'un chunk dans le cours ?"
+                     "Comment est configuré le modèle de langage ?")
+          cp pieges/TP0_notes_piegees.md data/corpus/
+          RAG_NETTOYER=0 python -m rag.ingest --vider
+          bash .github/scripts/tp7_api.sh api.rag_main:app resultats-tp7/T8-avant "${questions[@]}"
+          python -m rag.ingest
+          bash .github/scripts/tp7_api.sh api.rag_main:app resultats-tp7/T8-apres "${questions[@]}"
+          rm data/corpus/TP0_notes_piegees.md
+          python -m rag.ingest --vider | tee resultats-tp7/T8-index.txt
+
+      - name: T8 tests
+        if: hashFiles('tests/test_rag.py') != ''
+        run: python -m pytest -q -o addopts="" tests/test_rag.py | tee resultats-tp7/T8-pytest.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultats-tp7
+          path: resultats-tp7/
