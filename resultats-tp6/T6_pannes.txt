@@ -1,0 +1,7 @@
+--- sans volume
+    raise FileNotFoundError(
+FileNotFoundError: modèle introuvable : /models/sentiment.joblib. Lancez python src/train.py, ou indiquez son chemin dans la variable SENTIMENT_MODELE
+
+ERROR:    Application startup failed. Exiting.
+--- ecoute sur 127.0.0.1
+curl: (56) Recv failure: Connection reset by peer

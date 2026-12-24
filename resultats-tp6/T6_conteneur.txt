@@ -1,0 +1,4 @@
+{"status":"OK","model":"tfidf-logreg (TP2, models/sentiment.joblib)"}
+{"label":"POSITIVE","score":0.777,"text":"Livraison rapide, produit conforme, très satisfait"}
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+healthy

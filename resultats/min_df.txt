@@ -1,0 +1,15 @@
+'data/demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Running stage 'train':
+> python src/train_mlflow.py
+F1 macro (test) : 0.7947 | run MLflow : 66aefb320581438c8a3b4b05dfb3b6f2
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.

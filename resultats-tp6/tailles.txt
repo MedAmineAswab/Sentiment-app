@@ -1,0 +1,4 @@
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+sentiment-api:v1   98fc2a99bada        760MB          219MB        
+sentiment-api:v2   b0c8461cc558        590MB          138MB        
+sentiment-api:v3   6cea3ddc51e6        607MB          142MB        

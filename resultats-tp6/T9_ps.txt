@@ -1,0 +1,3 @@
+NAME                  IMAGE               COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+sentiment-app-api-1   sentiment-api:tp6   "uvicorn api.main:ap…"   api       12 seconds ago   Up 11 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+sentiment-app-ui-1    sentiment-ui:tp6    "streamlit run ui/ap…"   ui        11 seconds ago   Up 5 seconds (healthy)    0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp

@@ -1,0 +1,10 @@
+Reproducing experiment 'gluey-dolt'
+'data/demo_reviews.csv.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Running stage 'train':
+> python src/train_mlflow.py
+F1 macro (test) : 0.7692 | run MLflow : 1865e45ab5e249a6a7d29c1224ff8268
+Updating lock file 'dvc.lock'
+
+Ran experiment(s): gluey-dolt
+Experiment results have been applied to your workspace.

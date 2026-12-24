@@ -1,0 +1,2 @@
+MODEL_PATH=/models/sentiment.joblib
+UVICORN_LOG_LEVEL=warning

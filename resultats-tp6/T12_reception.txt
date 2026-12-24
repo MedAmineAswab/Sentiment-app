@@ -1,0 +1,18 @@
+== Test de réception TP6 ==
+1) Démarrage : docker compose up -d --wait --wait-timeout 180 --build
+  [OK    ] docker compose up --wait (services healthy)
+2) API
+  [OK    ] GET /health répond 200 (code 200)
+  [OK    ] l'API annonce son modèle ({"status":"OK","model":"tfidf-logreg (TP2, models/sentiment.joblib)"})
+  [OK    ] POST /predict avis positif (pas NEGATIVE) ({"label":"POSITIVE","score":0.777,"text":"Livraison rapide, produit conforme, tr)
+  [OK    ] POST /predict avis négatif (pas POSITIVE) ({"label":"NEGATIVE","score":0.7465,"text":"Produit cassé et service injoignable,)
+  [OK    ] POST /predict texte vide refusé (422) (code 422)
+3) Interface
+  [OK    ] Streamlit répond (/_stcore/health) (code 200)
+4) Hygiène de l'image
+  [OK    ] l'API ne tourne pas en root (uid 10001)
+  [OK    ] aucun .env dans l'image
+
+5) Arrêt : docker compose down
+
+Résultat : 9/9 vérifications réussies
