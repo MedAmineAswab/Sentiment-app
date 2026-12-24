@@ -28,7 +28,7 @@ def sections_markdown(texte: str) -> list[tuple[str, str]]:
             sections.append((m.group(2).strip(), []))
         else:
             sections[-1][1].append(ligne)
-    return [(t, "\n".join(l).strip()) for t, l in sections if "\n".join(l).strip()]
+    return [(t, "\n".join(bloc).strip()) for t, bloc in sections if "\n".join(bloc).strip()]
 
 
 def fenetres(mots: list[str], taille: int, chev: int) -> list[str]:

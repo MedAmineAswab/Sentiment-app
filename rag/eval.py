@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 def charger(chemin: Path = Path("data/eval/questions.jsonl")) -> list[dict]:
-    return [json.loads(l) for l in chemin.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(x) for x in chemin.read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
 def bon_passage(q: dict, hits: list[dict]) -> bool:
@@ -76,8 +76,8 @@ def afficher(res: dict) -> None:
         if cle != "detail":
             print(f"{cle:26s} {val}")
     print()
-    for l in res["detail"]:
-        print("  ", l)
+    for item in res["detail"]:
+        print("  ", item)
 
 
 if __name__ == "__main__":

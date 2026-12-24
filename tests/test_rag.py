@@ -1,6 +1,7 @@
 """Tests hors ligne du RAG : vrai ChromaDB (dossier temporaire), vrai modèle d'embedding, faux LLM."""
 import json
 
+# ruff: noqa: E402  (importorskip doit précéder les imports du RAG)
 import pytest
 
 # Ignore ces tests là où les bibliothèques RAG ne sont pas installées (CI des TP précédents).
