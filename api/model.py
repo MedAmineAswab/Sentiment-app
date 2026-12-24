@@ -3,8 +3,10 @@
 L'API n'entraîne rien et ne connaît pas scikit-learn : elle appelle la fonction
 predict() de src/predict.py, qui charge models/sentiment.joblib une seule fois.
 """
-from sentiment_app.predict import charger_modele
+from sentiment_app.predict import charger_modele, chemin_modele
 from sentiment_app.predict import predict as _predict
+
+MODEL_PATH = chemin_modele()  # MODEL_PATH (conteneur), SENTIMENT_MODELE, sinon models/
 SEUIL_ABSTENTION = 0.60
 
 class SentimentClassifier:

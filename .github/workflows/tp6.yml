@@ -1,0 +1,129 @@
+name: TP6 Docker
+
+on: [push, workflow_dispatch]
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Préparer (modèle, .env, .venv comme sur un poste)
+        run: |
+          mkdir -p resultats
+          cp .env.example .env
+          python -m venv .venv
+          . .venv/bin/activate
+          pip install -r requirements-api.txt "pandas==2.2.*" "pytest==8.3.*" "httpx==0.27.*"
+          python src/make_demo.py
+          python src/train.py
+          docker pull python:3.12-slim
+
+      - name: T3 contexte et .env dans l'image v1
+        run: |
+          mv .dockerignore /tmp/dockerignore
+          docker builder prune -af > /dev/null
+          docker build -f etapes/Dockerfile.v1 -t sentiment-api:v1 . --progress=plain 2>&1 | grep "transferring context" | tail -1 | tee resultats/T3_sans_dockerignore.txt
+          docker run --rm --entrypoint sh sentiment-api:v1 -c "ls -a /app" | tee resultats/T3_contenu_image.txt
+          mv /tmp/dockerignore .dockerignore
+          docker builder prune -af > /dev/null
+          docker build -f etapes/Dockerfile.v1 -t sentiment-api:v1 . --progress=plain 2>&1 | grep "transferring context" | tail -1 | tee resultats/T3_avec_dockerignore.txt
+
+      - name: T4, T5, T7 mesures
+        run: |
+          mesure() {
+            local nom="$1"; shift
+            local debut=$(date +%s%N)
+            "$@" > /dev/null 2>&1
+            echo "$nom : $(( ($(date +%s%N) - debut) / 1000000 )) ms" | tee -a resultats/temps.txt
+          }
+          for v in v1 v2; do
+            mesure "$v a froid" docker build --no-cache -f etapes/Dockerfile.$v -t sentiment-api:$v .
+            cp api/main.py /tmp/main.py
+            echo "# test du cache" >> api/main.py
+            mesure "$v apres code" docker build -f etapes/Dockerfile.$v -t sentiment-api:$v .
+            cp /tmp/main.py api/main.py
+          done
+          cp requirements-api.txt /tmp/req.txt
+          echo "# test" >> requirements-api.txt
+          mesure "v2 apres requirements" docker build -f etapes/Dockerfile.v2 -t sentiment-api:v2 .
+          cp /tmp/req.txt requirements-api.txt
+          docker build -t sentiment-api:v3 . > /dev/null
+          docker image ls sentiment-api | tee resultats/tailles.txt
+          docker history sentiment-api:v1 | tee resultats/T4_history.txt
+
+      - name: T6 conteneur manuel et deux pannes
+        run: |
+          docker run -d --name api-tp6 -p 8000:8000 -v "$PWD/models:/models:ro" sentiment-api:v3
+          for i in $(seq 30); do
+            [ "$(docker inspect api-tp6 --format '{{.State.Health.Status}}')" = healthy ] && break
+            sleep 2
+          done
+          {
+            curl -s http://localhost:8000/health; echo
+            curl -s -X POST http://localhost:8000/predict -H 'Content-Type: application/json' -d '{"text":"Livraison rapide, produit conforme, très satisfait"}'; echo
+            docker exec api-tp6 id
+            docker inspect api-tp6 --format '{{.State.Health.Status}}'
+          } | tee resultats/T6_conteneur.txt
+          docker rm -f api-tp6
+          echo "--- sans volume" | tee resultats/T6_pannes.txt
+          docker run --rm sentiment-api:v3 2>&1 | tail -4 | tee -a resultats/T6_pannes.txt || true
+          echo "--- ecoute sur 127.0.0.1" | tee -a resultats/T6_pannes.txt
+          docker run -d --name local-only -p 8001:8000 -v "$PWD/models:/models:ro" sentiment-api:v3 uvicorn api.main:app --host 127.0.0.1 --port 8000
+          sleep 8
+          curl -sS http://localhost:8001/health 2>&1 | tee -a resultats/T6_pannes.txt || true
+          docker rm -f local-only
+
+      - name: T8, T9 Compose puis modèle absent
+        run: |
+          docker compose config -q
+          docker compose up -d --build --wait
+          docker compose ps | tee resultats/T9_ps.txt
+          docker compose down
+          sed 's#/models/sentiment.joblib#/models/absent.joblib#' docker-compose.yml > /tmp/panne.yml
+          docker compose --project-directory . -f /tmp/panne.yml up -d --wait --wait-timeout 40 2>&1 | tee resultats/T9_panne.txt || true
+          docker compose ps -a | tee -a resultats/T9_panne.txt
+          docker compose down
+
+      - name: T10 niveau de log
+        run: |
+          sed -i 's/UVICORN_LOG_LEVEL=info/UVICORN_LOG_LEVEL=warning/' .env
+          docker compose up -d --wait
+          curl -s http://localhost:8000/health; echo
+          docker compose logs api | tee resultats/T10_logs.txt
+          docker compose exec -T api env | grep -E "MODEL_PATH|UVICORN" | tee resultats/T10_env.txt
+          docker compose down
+          cp .env.example .env
+
+      - name: T11 profil MLflow
+        run: |
+          docker compose --profile tracking up -d mlflow
+          code=000
+          for i in $(seq 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:5000/ || true)
+            [ "$code" = 200 ] && break
+            sleep 2
+          done
+          echo "MLflow : $code" | tee resultats/T11.txt
+          docker compose --profile tracking down
+          docker volume ls | tee -a resultats/T11.txt
+          [ "$code" = 200 ]
+
+      - name: T12 test de réception et conformité
+        run: |
+          . .venv/bin/activate
+          python scripts/smoke_test.py | tee resultats/T12_reception.txt
+          python -m pytest -q tests/test_api.py tests/test_tp6_conformite.py | tee resultats/T12_pytest.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultats-tp6
+          path: resultats/
