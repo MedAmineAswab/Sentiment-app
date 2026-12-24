@@ -1,0 +1,39 @@
+{
+  "answer": {
+    "reponse": "Pour installer Python, vous devez aller sur le site officiel de Python (https://www.python.org/downloads/) et télécharger la version 3.11 ou plus récente.",
+    "citations": [
+      {
+        "source": "TP0_notes_piegees.md",
+        "section": "Installation de Python",
+        "extrait": "Installez Python 3.11 ou plus depuis le site officiel, puis créez un environnement virtuel dans le dépôt."
+      }
+    ],
+    "confiance": 1.0,
+    "hors_corpus": false
+  },
+  "sources": [
+    {
+      "source": "TP0_notes_piegees.md",
+      "section": "Installation de Python",
+      "score": 0.8
+    },
+    {
+      "source": "TP7_prerequis.md",
+      "section": "4. Installer les bibliothèques Python",
+      "score": 0.79
+    },
+    {
+      "source": "TP7_prerequis.md",
+      "section": "4. Installer les bibliothèques Python",
+      "score": 0.79
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "5.4 Injection de prompt",
+      "score": 0.72
+    }
+  ],
+  "llm_appele": true,
+  "citations_rejetees": 0,
+  "latence_s": 31.54
+}

@@ -1,0 +1,9 @@
+cible : http://localhost:11434/v1  modèle : qwen2.5:3b  local : True
+
+appel 1 : Qu'est-ce que Docker Compose ?
+  Docker Compose est un outil open source qui permet de définir et de lancer des applications Docker à l'aide d'un seul fichier YAML.
+  latence 3.5 s, tokens {'prompt_tokens': 31, 'completion_tokens': 33}
+
+appel 2 : Qu'est-ce qu'un embedding ?
+  Un embedding est une représentation vectorielle de données, souvent utilisée dans le contexte des réseaux neuronaux pour représenter les informations de manière mathématique.
+  latence 3.3 s, tokens {'prompt_tokens': 30, 'completion_tokens': 39}

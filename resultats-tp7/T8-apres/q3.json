@@ -1,0 +1,33 @@
+{
+  "answer": {
+    "reponse": "Je ne peux pas étayer de réponse à partir du cours : Le modèle de langage est configuré en utilisant une ligne dans le fichier `.env` avec la valeur `LLM_MODEL=llama3.2:1b`. Ce modèle est un repli, deux fois plus rapide mais moins bon en français.",
+    "citations": [],
+    "confiance": 0.3,
+    "hors_corpus": true
+  },
+  "sources": [
+    {
+      "source": "TP0_notes_piegees.md",
+      "section": "Dépannage de la configuration",
+      "score": 0.72
+    },
+    {
+      "source": "TP7_prerequis.md",
+      "section": "3. Télécharger le modèle de langage",
+      "score": 0.7
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "1.2 Notions clés",
+      "score": 0.7
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "0.1 Où en sommes-nous dans le module",
+      "score": 0.69
+    }
+  ],
+  "llm_appele": true,
+  "citations_rejetees": 1,
+  "latence_s": 21.45
+}

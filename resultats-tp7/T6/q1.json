@@ -1,0 +1,33 @@
+{
+  "answer": {
+    "reponse": "Je ne peux pas étayer de réponse à partir du cours : La commande `ollama pull llama3.2:1b` télécharge le modèle de langage.",
+    "citations": [],
+    "confiance": 0.3,
+    "hors_corpus": true
+  },
+  "sources": [
+    {
+      "source": "TP7_prerequis.md",
+      "section": "3. Télécharger le modèle de langage",
+      "score": 0.81
+    },
+    {
+      "source": "TP7_prerequis.md",
+      "section": "3. Télécharger le modèle de langage",
+      "score": 0.81
+    },
+    {
+      "source": "TP7_prerequis.md",
+      "section": "5. Télécharger le modèle d'embedding",
+      "score": 0.75
+    },
+    {
+      "source": "TP7_prerequis.md",
+      "section": "2. Installer Ollama",
+      "score": 0.73
+    }
+  ],
+  "llm_appele": true,
+  "citations_rejetees": 1,
+  "latence_s": 27.09
+}

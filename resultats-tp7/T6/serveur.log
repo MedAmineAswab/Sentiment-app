@@ -1,0 +1,18 @@
+INFO:     Started server process [3284]
+INFO:     Waiting for application startup.
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/ibm-granite/granite-embedding-107m-multilingual: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'ibm-granite/granite-embedding-107m-multilingual'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4946.51it/s]
+This model was loaded in torch.bfloat16 on CPU. Depending on your CPU, inference may be significantly slower than with torch.float32. Consider comparing inference speeds by loading with `model_kwargs={"dtype": torch.float32}`.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:36940 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36944 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36960 - "GET /v1/rag/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36976 - "POST /v1/rag/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56788 - "POST /v1/rag/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50480 - "POST /v1/rag/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44328 - "POST /v1/rag/ask HTTP/1.1" 422 Unprocessable Entity
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [3284]

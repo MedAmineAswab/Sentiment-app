@@ -1,0 +1,13 @@
+5 phrases, vecteurs de dimension 384, norme de la première : 1.00
+
+[[1.   0.61 0.54 0.51 0.41]
+ [0.61 1.   0.51 0.46 0.53]
+ [0.54 0.51 1.   0.73 0.5 ]
+ [0.51 0.46 0.73 1.   0.49]
+ [0.41 0.53 0.5  0.49 1.  ]]
+
+  0 : Comment démarrer le serveur MLflow ?
+  1 : Lancer l'interface de suivi des expériences
+  2 : Construire l'image Docker de l'API
+  3 : docker compose up --build
+  4 : Recette de la tarte aux pommes

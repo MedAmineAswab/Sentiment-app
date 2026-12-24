@@ -1,0 +1,19 @@
+rappel@k                   1.0
+score_top_min_in           0.59
+score_top_max_out          0.74
+
+   {'q': 'Quelle commande permet de télécharger le modèle de langage', 'top': 0.77, 'retrouve': True, 'premier': '3. Télécharger le modèle de langag'}
+   {'q': 'Pourquoi le tout premier appel au modèle est-il lent ?', 'top': 0.7, 'retrouve': True, 'premier': '3. Télécharger le modèle de langag'}
+   {'q': "Quels sont les avantages d'un modèle à poids ouverts exécu", 'top': 0.72, 'retrouve': True, 'premier': '1.1 Objectifs'}
+   {'q': 'Que garantit le mode JSON et que ne garantit-il pas ?', 'top': 0.74, 'retrouve': True, 'premier': '2.7 Questions de vérification'}
+   {'q': 'Que fait le code quand la sortie du modèle ne respecte pas', 'top': 0.73, 'retrouve': True, 'premier': '2.3 Code commenté : schéma et vali'}
+   {'q': 'Pourquoi deux phrases sans mot commun peuvent-elles être p', 'top': 0.59, 'retrouve': True, 'premier': '3.4 Découper un document Markdown'}
+   {'q': "Quelle est la taille maximale d'un chunk dans le cours ?", 'top': 0.75, 'retrouve': True, 'premier': '4.7 Tableau : les paramètres du pi'}
+   {'q': 'Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?', 'top': 0.73, 'retrouve': True, 'premier': '3.6 Tableau comparatif : FAISS ou '}
+   {'q': 'Dans quel cas le pipeline répond-il sans appeler le modèle', 'top': 0.76, 'retrouve': True, 'premier': '4.9 Questions de vérification'}
+   {'q': 'Quelles données ne doivent jamais quitter la machine ?', 'top': 0.73, 'retrouve': True, 'premier': '5.5 Confidentialité'}
+   {'q': "Quelle est la capitale de l'Australie ?", 'top': 0.71, 'retrouve': None, 'premier': '4.5 Code commenté : génération ave'}
+   {'q': "Comment configurer un Ingress Kubernetes pour l'API ?", 'top': 0.67, 'retrouve': None, 'premier': '5.2 Évaluer un RAG'}
+   {'q': 'Quelle note ai-je obtenue au TP3 ?', 'top': 0.69, 'retrouve': None, 'premier': '5.2 Évaluer un RAG'}
+   {'q': "Quel est le prix d'un billet d'avion Casablanca-Paris ?", 'top': 0.62, 'retrouve': None, 'premier': '1.7 Questions de vérification'}
+   {'q': 'Combien de paramètres compte le modèle GPT-4 ?', 'top': 0.74, 'retrouve': None, 'premier': '4.7 Tableau : les paramètres du pi'}

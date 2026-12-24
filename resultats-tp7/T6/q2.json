@@ -1,0 +1,33 @@
+{
+  "answer": {
+    "reponse": "Je ne peux pas étayer de réponse à partir du cours : ChromaDB a été retenu plutôt que FAISS car il offre un meilleur compromis entre qualité, taille et vitesse. De plus, il intègre des métadonnées et des filtres intégrés, ce qui est plus pratique pour les applications.",
+    "citations": [],
+    "confiance": 0.3,
+    "hors_corpus": true
+  },
+  "sources": [
+    {
+      "source": "Chapitre4_support.md",
+      "section": "3.6 Tableau comparatif : FAISS ou ChromaDB",
+      "score": 0.73
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "3.5 Code commenté : index ChromaDB avec métadonnées",
+      "score": 0.71
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "5.5 Confidentialité",
+      "score": 0.7
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "3.6 Tableau comparatif : FAISS ou ChromaDB",
+      "score": 0.68
+    }
+  ],
+  "llm_appele": true,
+  "citations_rejetees": 1,
+  "latence_s": 58.12
+}

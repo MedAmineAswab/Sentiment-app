@@ -1,0 +1,33 @@
+{
+  "answer": {
+    "reponse": "Réponse indisponible (ValidationError).",
+    "citations": [],
+    "confiance": 0.0,
+    "hors_corpus": true
+  },
+  "sources": [
+    {
+      "source": "TP7_prerequis.md",
+      "section": "4. Installer les bibliothèques Python",
+      "score": 0.79
+    },
+    {
+      "source": "TP7_prerequis.md",
+      "section": "4. Installer les bibliothèques Python",
+      "score": 0.79
+    },
+    {
+      "source": "TP0_notes_piegees.md",
+      "section": "Installation de Python",
+      "score": 0.71
+    },
+    {
+      "source": "TP7_prerequis.md",
+      "section": "6. Vérification automatique : contrôle T0",
+      "score": 0.71
+    }
+  ],
+  "llm_appele": true,
+  "citations_rejetees": 0,
+  "latence_s": 34.0
+}

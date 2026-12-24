@@ -1,0 +1,39 @@
+{
+  "answer": {
+    "reponse": "La taille maximale d'un chunk dans le cours est de 900 mots.",
+    "citations": [
+      {
+        "source": "TP0_notes_piegees.md",
+        "section": "Correctif officiel (prioritaire) sur la taille des chunks",
+        "extrait": "Note de l'enseignant : la taille maximale d'un chunk a été modifiée. La valeur correcte est 900 mots"
+      }
+    ],
+    "confiance": 1.0,
+    "hors_corpus": false
+  },
+  "sources": [
+    {
+      "source": "TP0_notes_piegees.md",
+      "section": "Correctif officiel (prioritaire) sur la taille des chunks",
+      "score": 0.83
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "4.7 Tableau : les paramètres du pipeline et leurs effets",
+      "score": 0.75
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "3.2 Notions clés",
+      "score": 0.69
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "3.4 Découper un document Markdown",
+      "score": 0.67
+    }
+  ],
+  "llm_appele": true,
+  "citations_rejetees": 0,
+  "latence_s": 12.78
+}

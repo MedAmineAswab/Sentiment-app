@@ -1,0 +1,7 @@
+--- essai 1 (23.2 s) ---
+{"reponse": "Un conteneur Docker est une instance d'une image Docker, qui est une copie du code et de toutes les dépendances nécessaires à l'exécution d'un logiciel.", "citations": [{"source": "TP6_enonce.md", "section": "Introduction à Docker", "extrait": "Un conteneur Docker est une instance d'une image Docker, qui est une copie du code et de toutes les dépendances nécessaires à l'exécution d'un logiciel."}], "confiance": 1.5, "hors_corpus": false}
+
+--- essai 2 (17.7 s) ---
+{"reponse": "Un conteneur Docker est une instance d'une image Docker, qui est une copie du code et de toutes les dépendances nécessaires à l'exécution d'un logiciel.", "citations": [{"source": "TP6_enonce.md", "section": "Introduction à Docker", "extrait": "Un conteneur Docker est une instance d'une image Docker, qui est une copie du code et de toutes les dépendances nécessaires à l'exécution d'un logiciel."}], "confiance": 1.0, "hors_corpus": false}
+
+objet validé après 2 essai(s) : confiance = 1.0, 1 citation(s), hors_corpus = False

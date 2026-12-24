@@ -1,0 +1,16 @@
+--- 150, 1er
+ 119 chunks dont 12 tronqués  Chapitre4_support.md
+  20 chunks dont  0 tronqués  TP7_prerequis.md
+total dans l'index : 139
+--- 150, 2e
+ 119 chunks dont 12 tronqués  Chapitre4_support.md
+  20 chunks dont  0 tronqués  TP7_prerequis.md
+total dans l'index : 139
+--- 400
+  62 chunks dont 25 tronqués  Chapitre4_support.md
+  13 chunks dont  2 tronqués  TP7_prerequis.md
+total dans l'index : 75
+--- retour à 150
+ 119 chunks dont 12 tronqués  Chapitre4_support.md
+  20 chunks dont  0 tronqués  TP7_prerequis.md
+total dans l'index : 139

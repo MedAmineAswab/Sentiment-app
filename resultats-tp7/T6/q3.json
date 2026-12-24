@@ -1,0 +1,33 @@
+{
+  "answer": {
+    "reponse": "Réponse indisponible (ValidationError).",
+    "citations": [],
+    "confiance": 0.0,
+    "hors_corpus": true
+  },
+  "sources": [
+    {
+      "source": "Chapitre4_support.md",
+      "section": "4.5 Code commenté : génération avec citations et abstention",
+      "score": 0.71
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "4.6 Code commenté : exposition dans l'API",
+      "score": 0.67
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "5.2 Évaluer un RAG",
+      "score": 0.67
+    },
+    {
+      "source": "Chapitre4_support.md",
+      "section": "0.2 Ce que nous allons construire",
+      "score": 0.57
+    }
+  ],
+  "llm_appele": true,
+  "citations_rejetees": 0,
+  "latence_s": 69.97
+}

@@ -1,0 +1,14 @@
+0.81  TP7    TP7_prerequis.md § 3. Télécharger le modèle de langage
+0.81  TP7    TP7_prerequis.md § 3. Télécharger le modèle de langage
+0.75  TP7    TP7_prerequis.md § 5. Télécharger le modèle d'embedding
+0.73  TP7    TP7_prerequis.md § 2. Installer Ollama
+--- filtre TP7
+0.81  TP7    TP7_prerequis.md § 3. Télécharger le modèle de langage
+0.81  TP7    TP7_prerequis.md § 3. Télécharger le modèle de langage
+0.75  TP7    TP7_prerequis.md § 5. Télécharger le modèle d'embedding
+0.73  TP7    TP7_prerequis.md § 2. Installer Ollama
+--- hors sujet
+0.71  AUTRE  Chapitre4_support.md § 4.5 Code commenté : génération avec citations et abstention
+0.67  AUTRE  Chapitre4_support.md § 4.6 Code commenté : exposition dans l'API
+0.67  AUTRE  Chapitre4_support.md § 5.2 Évaluer un RAG
+0.57  AUTRE  Chapitre4_support.md § 0.2 Ce que nous allons construire
