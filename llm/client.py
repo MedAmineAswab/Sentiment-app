@@ -11,7 +11,7 @@ import time
 from dataclasses import dataclass, field
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI  # type: ignore[import-not-found]
 
 load_dotenv()  # lit .env s'il existe ; ne remplace pas les variables déjà définies
 

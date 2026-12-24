@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import os
 
-import chromadb
-from chromadb.config import Settings
+import chromadb  # type: ignore[import-not-found]
+from chromadb.config import Settings  # type: ignore[import-not-found]
 from sentence_transformers import SentenceTransformer
 
 EMB_MODEL = os.getenv("EMB_MODEL", "ibm-granite/granite-embedding-107m-multilingual")
